@@ -7,12 +7,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home Page</title>
 
+    <th:block th:replace="~{ fragments :: stylelinks}"></th:block>
+
 </head>
 
 <body>
 
     <main>
-        <h2 th:text="'The best person of the year is ' + ${bestPerson.bestPerson}"></h2>
+
+        <div class="w-100 h-20 d-flex flex-nowrap justify-content-between mt-5">
+            <div class="w-60">
+                <h1 th:text="'The best person of the year is ' + ${bestPerson.bestPerson}" class="text-center"></h1>
+            </div>
+            <div class="w-30">
+                <a th:href="@{/movies}" th:text="Movies" class="btn btn-primary mx-4 my-2"></a>
+                <a th:href="@{/songs}" th:text="Songs" class="btn btn-primary mx-4 my-2"></a>
+            </div>
+        </div>
 
     </main>
 

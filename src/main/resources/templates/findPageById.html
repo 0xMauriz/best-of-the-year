@@ -15,14 +15,77 @@
 
     <main>
 
-        <div class="bg-danger">
+        <div th:if="${title.equals('Movies')}" class="">
 
-            <h1 th:text="${movie.title}"></h1>
+            <div class="w-100 h-20 d-flex flex-nowrap mt-5">
+                <div class="w-40">
+                    <h1 th:text="|Best of|" class="text-center"></h1>
+                </div>
+                <div class="w-60">
+                    <a th:href="@{/movies}" class="btn btn-primary mx-4 my-2">Movies</a>
+                    <a th:href="@{/songs}" class="btn btn-primary mx-4 my-2">Songs</a>
+                    <a th:href="@{/}" class="btn btn-primary mx-4 my-2">Home Page</a>
+                </div>
+            </div>
 
-            <p class="">
-                Genre:
-                <span th:text="${movie.genre}"></span>
-            </p>
+            <div class="info-container-height w-100 d-flex align-items-center justify-content-around">
+
+                <div class="d-flex justify-content-center flex-wrap">
+
+                    <h1 th:text="|Best of by ${bestPerson.bestPerson}|"></h1>
+
+                    <div class="w-100 d-flex flex-wrap justify-content-around mt-4">
+
+                        <img th:src="${movie.imagePath}" alt="" class="w-20">
+
+                        <h1 th:text="${movie.title}" class="w-100 text-center mt-3"></h1>
+
+                        <p>
+                            Genre:
+                            <span th:text="${movie.genre}" class="w-100"></span>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div th:if="${title.equals('Songs')}" class="">
+
+            <div class="w-100 h-20 d-flex flex-nowrap mt-5">
+                <div class="w-40">
+                    <h1 th:text="|Best of|" class="text-center"></h1>
+                </div>
+                <div class="w-60">
+                    <a th:href="@{/movies}" class="btn btn-primary mx-4 my-2">Movies</a>
+                    <a th:href="@{/songs}" class="btn btn-primary mx-4 my-2">Songs</a>
+                    <a th:href="@{/}" class="btn btn-primary mx-4 my-2">Home Page</a>
+                </div>
+            </div>
+
+            <div class="info-container-height w-100 d-flex align-items-center justify-content-around">
+
+                <div class="d-flex justify-content-center flex-wrap">
+
+                    <h1 th:text="|Best of by ${bestPerson.bestPerson}|"></h1>
+
+                    <div class="w-100 d-flex flex-wrap justify-content-around mt-4">
+
+                        <img th:src="${song.imagePath}" alt="" class="w-20">
+
+                        <h1 th:text="${song.title}" class="w-100 text-center mt-3"></h1>
+
+                        <p>
+                            Artist:
+                            <span th:text="${song.artist}" class="w-100"></span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
 

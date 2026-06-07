@@ -5,14 +5,63 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Movies and Songs</title>
+
+    <th:block th:insert="~{fragments :: stylelinks}"></th:block>
 </head>
 
-<body>
+<body style="min-height: 900px;">
 
-    <ul>
-        <li th:each="movie : ${list}" th:text="${movie}"></li>
-    </ul>
-    <h3 th:text="${list[0].title}"></h3>
+    <div th:if="${title.equals('Songs')}" class="d-flex justify-content-around flex-wrap mt-5">
+        <div class="w-100 h-20 d-flex flex-nowrap">
+            <div class="w-40">
+                <h1 class="text-center">Best of</h1>
+            </div>
+            <div class="w-60">
+                <a th:href="@{/movies}" class="btn btn-primary mx-4 my-2">Movies</a>
+                <a th:href="@{/songs}" class="btn btn-info mx-4 my-2">Songs</a>
+                <a th:href="@{/}" class="btn btn-primary my-2" style="margin-left: auto !important;">Home Page</a>
+            </div>
+        </div>
+        <div class="w-50 h-500px d-flex justify-content-center align-items-center mt-4">
+            <div class="text-center d-flex justify-content-around flex-wrap">
+
+                <h1 th:text="|Best ${title}|" class="my-3"></h1>
+
+                <ul class="list-unstyled w-80">
+                    <li th:each="song : ${list}">
+                        <a th:href="@{/songs/{id}(id=${song.id})}" th:text="${song.title}"
+                            class="text-decoration-none border border-2 border-dark w-100 d-flex justify-content-center py-3"></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${title.equals('Movies')}" class="d-flex justify-content-around flex-wrap mt-5">
+        <div class="w-100 h-20 d-flex flex-nowrap">
+            <div class="w-40">
+                <h1 class="text-center">Best of</h1>
+            </div>
+            <div class="w-60">
+                <a th:href="@{/movies}" class="btn btn-info mx-4 my-2">Movies</a>
+                <a th:href="@{/songs}" class="btn btn-primary mx-4 my-2">Songs</a>
+                <a th:href="@{/}" class="btn btn-primary mx-4 my-2">Home Page</a>
+            </div>
+        </div>
+        <div class="w-50 h-500px d-flex justify-content-center align-items-center mt-4">
+            <div class="text-center d-flex justify-content-around flex-wrap">
+
+                <h1 th:text="|Best ${title}|" class="my-3"></h1>
+
+                <ul class="list-unstyled w-80">
+                    <li th:each="movie : ${list}">
+                        <a th:href="@{/movies/{id}(id=${movie.id})}" th:text="${movie.title}"
+                            class="text-decoration-none border border-2 border-dark w-100 d-flex justify-content-center py-3"></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
 
 </body>
 

@@ -5,12 +5,14 @@ public class Movie {
     protected int id;
     protected String title;
     protected String genre;
+    protected String imagePath;
 
-    public Movie(int id, String title, String genre) {
+    public Movie(int id, String title, String genre, String imagePath) {
 
         this.id = id;
         this.title = title;
         this.genre = genre;
+        this.imagePath = imagePath;
 
     }
 
@@ -18,12 +20,16 @@ public class Movie {
         return title;
     }
 
+    public int getId() {
+        return id;
+    }
+
     public String getGenre() {
         return genre;
     }
 
-    public int getId() {
-        return id;
+    public String getImagePath() {
+        return imagePath;
     }
 
     @Override
